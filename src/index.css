@@ -1,13 +1,134 @@
-body {
+@import "tailwindcss";
+
+/* ─── Design Tokens — poke-web Dark Mode ──────────────────────────────────── */
+:root {
+  /* Base background scale */
+  --color-bg-base: #0a0e1a;
+  --color-bg-surface: #0f172a;
+  --color-bg-elevated: #1e293b;
+  --color-bg-subtle: #334155;
+
+  /* Text */
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+
+  /* Border */
+  --color-border: #1e293b;
+
+  /* Electric accent (primary) */
+  --color-electric-400: #facc15;
+  --color-electric-500: #eab308;
+  --color-electric-glow: rgba(234, 179, 8, 0.25);
+
+  /* Psychic accent (secondary) */
+  --color-psychic-400: #e879f9;
+  --color-psychic-500: #d946ef;
+  --color-psychic-glow: rgba(217, 70, 239, 0.2);
+
+  /* Pokéball red (navigation / errors) */
+  --color-pokeball: #ef4444;
+  --color-pokeball-dark: #b91c1c;
+}
+
+/* ─── Base Reset ──────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Glassmorphism Card ──────────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(15, 23, 42, 0.60);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 41, 59, 0.80);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.30);
+  transition: all 0.3s ease-out;
+}
+
+.glass-card:hover {
+  border-color: rgba(234, 179, 8, 0.40);
+  box-shadow: 0 12px 40px rgba(234, 179, 8, 0.10);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* ─── Pokémon Sprite Glow ─────────────────────────────────────────────────── */
+.pokemon-sprite {
+  filter: drop-shadow(0 0 0px rgba(234, 179, 8, 0));
+  transition: filter 0.3s ease-out;
+}
+
+.glass-card:hover .pokemon-sprite {
+  filter: drop-shadow(0 0 14px rgba(234, 179, 8, 0.65));
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-subtle);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-electric-400);
+}
+
+/* ─── Focus Ring ──────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-psychic-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Modal Animations ────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

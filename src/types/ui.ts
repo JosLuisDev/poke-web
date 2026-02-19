@@ -1,0 +1,21 @@
+export type PokemonTypeName =
+    | 'bug'
+    | 'dark'
+    | 'dragon'
+    | 'electric'
+    | 'fairy'
+    | 'fighting'
+    | 'fire'
+    | 'flying'
+    | 'ghost'
+    | 'grass'
+    | 'ground'
+    | 'ice'
+    | 'normal'
+    | 'poison'
+    | 'psychic'
+    | 'rock'
+    | 'steel'
+    | 'water'
+
+export type TypeColorMap = Record<PokemonTypeName, string>
